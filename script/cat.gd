@@ -9,7 +9,7 @@ const JUMP_VELOCITY = -400.0
 var userInterface : UI = UI.new()
 @onready var sprite = $sprite
 @onready var mainCamera = $mainCamera
-var innerEntity : entity = entity.new(self)
+var innerEntity : livingEntity = livingEntity.new(self)
 func _ready() -> void:
 	add_child(userInterface)
 
@@ -81,18 +81,24 @@ class UI:
 	
 	
 	static func fadeOut(duration : float):
-		var blackColor = ColorRect.new()
+		var blackColor: ColorRect = ColorRect.new()
 		mainControl.add_child(blackColor)
 		blackColor.color = Color(0.0, 0.0, 0.0, 0)
 		blackColor.size = subViewPort.size + subViewPort.size
 		blackColor.name = "fadeOutNode"
 	func _process(delta: float) -> void:
 		if (mainControl.has_node("fadeOutNode")):
-			var fade = mainControl.get_node("fadeOutNode")
+			var fade: Node = mainControl.get_node("fadeOutNode")
 			var opacity = lerp(fade.color.a,1.0,0.5)
 			fade.color.a = opacity
 			if (opacity == 1):
 				fade.name = "fadeInNode"
+		if (mainControl.has_node("fadeInNode")):
+			var fade: Node = mainControl.get_node("fadeInNode")
+			var opacity = lerp(fade.color.a,0.0,0.5)
+			fade.color.a = opacity
+			if (opacity == 0):
+				fade.queue_free()
 		
 			
 	
